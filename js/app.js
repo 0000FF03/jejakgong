@@ -11,7 +11,10 @@
   const themeBtn = $("theme");
   function paintTheme() {
     const t = document.documentElement.dataset.theme;
-    themeBtn.textContent = t === "dark" ? "☀" : "☾";
+    // 글자(☀☾)는 글꼴마다 위치가 달라 가운데가 안 맞음 → SVG 아이콘
+    themeBtn.innerHTML = t === "dark"
+      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
     themeBtn.title = t === "dark" ? "화이트 모드로" : "다크 모드로";
   }
   themeBtn.addEventListener("click", () => {
@@ -270,8 +273,9 @@
     $("shW").textContent = fmtW(weight);
     $("shWeighted").textContent = fmtW(weight) + "::artist:" + e[0] + "::";
   }
-  function openSheet(e) {
+  function openSheet(e, random) {
     cur = e; weight = 1;
+    $("shReroll").hidden = !random;
     paintSheet();
     sheet.hidden = false;
     document.body.classList.add("noscroll");
@@ -294,6 +298,19 @@
     weight = Math.max(-3, Math.min(3, weight + parseFloat(b.dataset.dw)));
     paintSheet();
   }));
+  // 랜덤: 작가 탭이면 지금 걸린 필터 안에서, 아니면 전체에서. 그림 있는 작가를 우선
+  function randomArtist() {
+    const artistsView = $("styles").hidden;
+    let pool = artistsView && list.length ? list : D.a.filter((e) => state.semi || !D.groups[e[1]].x);
+    const withImg = pool.filter((e) => e[6]);
+    if (withImg.length) pool = withImg;
+    let e = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && cur && e === cur) e = pool[(pool.indexOf(e) + 1) % pool.length];
+    openSheet(e, true);
+  }
+  $("dice").addEventListener("click", () => { if (D) randomArtist(); });
+  $("shReroll").addEventListener("click", randomArtist);
+
   $("shGroupBtn").addEventListener("click", () => {
     const g = D.groups[cur[1]], gi = cur[1];
     closeSheet();
