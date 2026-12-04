@@ -1,0 +1,82 @@
+:root {
+  --radius: 12px;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1115; --panel: #171a21; --card: #1c2029; --line: #2a2f3a;
+  --text: #e6e8ee; --sub: #9aa1ae; --accent: #7aa7ff; --chip: #232835; --chip-on: #7aa7ff; --chip-on-text: #0f1115;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f6f7f9; --panel: #ffffff; --card: #ffffff; --line: #e1e4ea;
+  --text: #1b1e25; --sub: #646b78; --accent: #2f6bff; --chip: #eef0f4; --chip-on: #2f6bff; --chip-on-text: #ffffff;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { max-width: 1200px; margin: 0 auto; padding: 0 14px 40px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 10px; }
+.brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.brand p { margin: 2px 0 0; color: var(--sub); font-size: .85rem; }
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); font-size: 1.2rem; cursor: pointer;
+}
+
+.controls {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  padding: 8px 0 10px; border-bottom: 1px solid var(--line);
+}
+#q, select {
+  width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); font-size: 1rem;
+}
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; padding: 7px 12px; border-radius: 999px; border: 0; background: var(--chip);
+  color: var(--text); font-size: .85rem; cursor: pointer; white-space: nowrap;
+}
+.chip[aria-selected="true"] { background: var(--chip-on); color: var(--chip-on-text); font-weight: 600; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 14px; font-size: .9rem; color: var(--sub); }
+.toggles input { accent-color: var(--accent); }
+.desc { margin: 8px 0 0; font-size: .85rem; color: var(--sub); min-height: 1em; }
+.count { margin: 4px 0 0; font-size: .8rem; color: var(--sub); }
+
+.grid {
+  display: grid; gap: 10px; margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit;
+  display: flex; flex-direction: column; transition: transform .08s;
+}
+.card:active { transform: scale(.98); }
+.thumb {
+  aspect-ratio: 832 / 1216; background: var(--chip); display: grid; place-items: center;
+  color: var(--sub); font-size: .75rem; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meta { padding: 8px 9px 10px; }
+.name { font-weight: 600; font-size: .88rem; word-break: break-word; }
+.sub { margin-top: 3px; font-size: .74rem; color: var(--sub); }
+.tag { display: inline-block; margin-top: 4px; padding: 1px 6px; border-radius: 6px; font-size: .68rem; background: var(--chip); color: var(--sub); }
+
+.more { height: 40px; }
+.foot { margin-top: 30px; color: var(--sub); font-size: .78rem; line-height: 1.6; }
+.foot code { background: var(--chip); padding: 1px 5px; border-radius: 5px; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .9rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--sub); padding: 40px 0; }
+
+@media (min-width: 720px) {
+  .row { grid-template-columns: 2fr 1fr; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}

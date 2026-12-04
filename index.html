@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작공 — NAI V5 작가 그림체 도감</title>
+<meta name="description" content="NovelAI V5 작가 태그 14,000여 개를 그림체별로 나눠 보고, 눌러서 바로 복사하는 도감">
+<script>
+  // 깜빡임 없이 테마 먼저 적용
+  (function () {
+    var t = localStorage.getItem("jjg.theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>제작공</h1>
+    <p>NAI V5 작가 그림체 도감</p>
+  </div>
+  <button id="theme" class="icon-btn" type="button" aria-label="테마 바꾸기" title="다크/화이트 모드"></button>
+</header>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="작가 이름 검색 (별칭 포함)" autocomplete="off" spellcheck="false">
+  <div id="parents" class="chips" role="tablist" aria-label="대분류"></div>
+  <div class="row">
+    <select id="group" aria-label="소분류"></select>
+    <select id="sort" aria-label="정렬">
+      <option value="combo">조합 많은 순</option>
+      <option value="samples">예시 많은 순</option>
+      <option value="name">이름순</option>
+    </select>
+  </div>
+  <div class="row toggles">
+    <label><input id="high" type="checkbox"> 분류 신뢰도 높음만</label>
+    <label><input id="semi" type="checkbox"> 반실사 포함</label>
+  </div>
+  <p id="groupDesc" class="desc"></p>
+  <p id="count" class="count"></p>
+</section>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+<div id="more" class="more"></div>
+
+<footer class="foot">
+  <p>카드를 누르면 <code>artist:이름</code>이 복사돼요.</p>
+  <p>그림체 분류 참고: 法典图鉴(novelai.quicktagcloud.com) · 작가 사전 출처 nax.moe (CC BY 4.0). 분류 이름·설명은 한국어로 다시 정리했어요.</p>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
