@@ -168,12 +168,98 @@
   $("high").addEventListener("change", (ev) => { state.high = ev.target.checked; compute(); });
   $("semi").addEventListener("change", (ev) => { state.semi = ev.target.checked; fillGroups(); compute(); });
 
+  // ── 그림체 보기 (소분류 칸) ───────────
+  // 소분류 그림은 data/artists.json 의 groups[i].img 에 img/ 아래 파일명을 넣으면 뜸
+  function el(tag, cls, text) {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text != null) x.textContent = text;
+    return x;
+  }
+
+  function renderStyles() {
+    const box = $("styles");
+    box.innerHTML = "";
+    const cnt = D.groups.map(() => 0);
+    const top = D.groups.map(() => []);
+    D.a.forEach((e) => { cnt[e[1]]++; top[e[1]].push(e); });
+    top.forEach((t) => t.sort((a, b) => b[3] - a[3] || b[2] - a[2]));
+
+    const head = el("div", "styles-head");
+    const shownGroups = D.groups.filter((g) => state.semi || !g.x);
+    head.append(el("span", "count", shownGroups.length + "개 그림체"));
+    const lab = el("label");
+    const cb = el("input");
+    cb.type = "checkbox"; cb.checked = state.semi;
+    cb.addEventListener("change", () => { state.semi = cb.checked; $("semi").checked = cb.checked; fillGroups(); renderStyles(); compute(); });
+    lab.append(cb, " 반실사 포함");
+    head.append(lab);
+    box.append(head);
+
+    D.parents.forEach((p, pi) => {
+      const gs = D.groups.map((g, i) => [g, i]).filter(([g]) => g.p === pi && (state.semi || !g.x));
+      if (!gs.length) return;
+      const sec = el("section", "family");
+      const h = el("h2", null, p.n);
+      const total = gs.reduce((s, [, i]) => s + cnt[i], 0);
+      h.append(el("small", null, " " + total.toLocaleString() + "명"));
+      sec.append(h, el("p", "desc", p.d));
+      const grid = el("div", "sgrid");
+      gs.forEach(([g, i]) => {
+        const c = el("button", "scard");
+        c.type = "button";
+        const th = el("div", "thumb");
+        if (g.img) {
+          const im = el("img");
+          im.loading = "lazy"; im.alt = g.n; im.src = "img/" + g.img;
+          th.append(im);
+        } else {
+          th.textContent = "대표 그림 준비 중";
+        }
+        const m = el("div", "meta");
+        const nm = el("div", "name", g.n);
+        if (g.c !== "높음") nm.append(el("span", "conf", "신뢰도 " + g.c));
+        if (g.x) nm.append(el("span", "conf", "반실사"));
+        m.append(nm, el("div", "sub", g.d));
+        m.append(el("div", "who", top[i].slice(0, 3).map((e) => e[0]).join(" · ")));
+        m.append(el("span", "tag", cnt[i].toLocaleString() + "명 보기 →"));
+        c.append(th, m);
+        c.addEventListener("click", () => openGroup(pi, i));
+        grid.append(c);
+      });
+      sec.append(grid);
+      box.append(sec);
+    });
+  }
+
+  function setView(v) {
+    const styles = v === "styles";
+    $("vStyles").setAttribute("aria-selected", String(styles));
+    $("vArtists").setAttribute("aria-selected", String(!styles));
+    $("styles").hidden = !styles;
+    document.querySelector(".controls").hidden = styles;
+    $("grid").hidden = styles;
+    $("more").hidden = styles;
+    scrollTo(0, 0);
+  }
+
+  function openGroup(pi, gi) {
+    state.parent = pi; state.group = gi; state.q = ""; $("q").value = "";
+    $("parents").querySelectorAll(".chip").forEach((x, k) => x.setAttribute("aria-selected", String(k - 1 === pi)));
+    fillGroups(); $("group").value = String(gi); paintDesc(); compute();
+    setView("artists");
+  }
+
+  $("vStyles").addEventListener("click", () => setView("styles"));
+  $("vArtists").addEventListener("click", () => setView("artists"));
+  $("semi").addEventListener("change", () => renderStyles());
+
   fetch("data/artists.json")
     .then((r) => r.json())
     .then((d) => {
       D = d;
       D.a.forEach((e) => { e._k = norm(e[0]); });
-      fillParents(); fillGroups(); compute();
+      fillParents(); fillGroups(); compute(); renderStyles();
     })
     .catch(() => { $("grid").innerHTML = '<p class="empty">목록을 불러오지 못했어요</p>'; });
 })();

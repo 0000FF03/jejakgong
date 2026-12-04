@@ -24,7 +24,14 @@
   <button id="theme" class="icon-btn" type="button" aria-label="테마 바꾸기" title="다크/화이트 모드"></button>
 </header>
 
-<section class="controls">
+<nav class="views" role="tablist" aria-label="보기">
+  <button id="vStyles" type="button" role="tab" aria-selected="true">그림체</button>
+  <button id="vArtists" type="button" role="tab" aria-selected="false">작가</button>
+</nav>
+
+<section id="styles" class="styles"></section>
+
+<section class="controls" hidden>
   <input id="q" type="search" placeholder="작가 이름 검색 (별칭 포함)" autocomplete="off" spellcheck="false">
   <div id="parents" class="chips" role="tablist" aria-label="대분류"></div>
   <div class="row">
@@ -43,11 +50,11 @@
   <p id="count" class="count"></p>
 </section>
 
-<main id="grid" class="grid" aria-live="polite"></main>
-<div id="more" class="more"></div>
+<main id="grid" class="grid" aria-live="polite" hidden></main>
+<div id="more" class="more" hidden></div>
 
 <footer class="foot">
-  <p>카드를 누르면 <code>artist:이름</code>이 복사돼요.</p>
+  <p>그림체 칸을 누르면 그 그림체 작가 목록이 열리고, 작가 카드를 누르면 <code>artist:이름</code>이 복사돼요.</p>
   <p>그림체 분류 참고: 法典图鉴(novelai.quicktagcloud.com) · 작가 사전 출처 nax.moe (CC BY 4.0). 분류 이름·설명은 한국어로 다시 정리했어요.</p>
 </footer>
 
