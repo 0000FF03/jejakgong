@@ -71,7 +71,7 @@ body { max-width: 1200px; margin: 0 auto; padding: 0 14px 40px; }
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
   background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .9rem;
-  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; z-index: 30;
 }
 .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--sub); padding: 40px 0; }
@@ -97,7 +97,38 @@ body { max-width: 1200px; margin: 0 auto; padding: 0 14px 40px; }
 .conf { margin-left: 5px; padding: 1px 5px; border-radius: 5px; font-size: .64rem; font-weight: 400; background: var(--chip); color: var(--sub); vertical-align: 1px; }
 .who { margin-top: 6px; font-size: .7rem; color: var(--accent); word-break: break-word; }
 
+/* 복사창: 폰에서는 아래에서 올라오는 시트, 넓은 화면에서는 가운데 창 */
+body.noscroll { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.sheet-box {
+  position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+  background: var(--panel); color: var(--text); border-radius: 18px 18px 0 0; padding: 18px 16px 22px;
+  box-shadow: 0 -6px 30px rgba(0,0,0,.3); animation: up .18s ease-out;
+}
+@keyframes up { from { transform: translateY(30px); opacity: .5; } to { transform: none; opacity: 1; } }
+.sheet-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--chip); color: var(--text); font-size: 1rem; cursor: pointer; }
+.sheet-top { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding-right: 30px; }
+.sheet-img { aspect-ratio: 832 / 1216; border-radius: 10px; overflow: hidden; background: var(--chip); display: grid; place-items: center; color: var(--sub); font-size: .72rem; }
+.sheet-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet-info h2 { margin: 2px 0 6px; font-size: 1.1rem; word-break: break-word; }
+.sheet-info .sub { margin: 0 0 4px; }
+.ghost { margin-top: 6px; border: 1px solid var(--line); background: transparent; color: var(--accent); padding: 6px 10px; border-radius: 8px; font: inherit; font-size: .8rem; cursor: pointer; }
+.copyrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; align-items: stretch; }
+.copyrow code {
+  display: flex; align-items: center; padding: 11px 12px; border-radius: 10px; background: var(--chip);
+  font-family: ui-monospace, Consolas, monospace; font-size: .9rem; word-break: break-all; user-select: all;
+}
+.primary { border: 0; padding: 0 18px; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.wrow { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; color: var(--sub); flex-wrap: wrap; }
+.wrow button[data-dw] { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.wrow b { min-width: 34px; text-align: center; color: var(--text); }
+.wrow .ghost { margin: 0 0 0 auto; }
+
 @media (min-width: 720px) {
+  .sheet { align-items: center; }
+  .sheet-box { border-radius: 18px; }
+  .sheet-top { grid-template-columns: 160px minmax(0, 1fr); }
   .sgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .row { grid-template-columns: 2fr 1fr; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }

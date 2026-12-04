@@ -54,9 +54,45 @@
 <div id="more" class="more" hidden></div>
 
 <footer class="foot">
-  <p>그림체 칸을 누르면 그 그림체 작가 목록이 열리고, 작가 카드를 누르면 <code>artist:이름</code>이 복사돼요.</p>
+  <p>그림체 칸을 누르면 그 그림체 작가 목록이 열리고, 작가 카드를 누르면 복사창이 떠요.</p>
   <p>그림체 분류 참고: 法典图鉴(novelai.quicktagcloud.com) · 작가 사전 출처 nax.moe (CC BY 4.0). 분류 이름·설명은 한국어로 다시 정리했어요.</p>
 </footer>
+
+<div id="sheet" class="sheet" hidden>
+  <div id="shBg" class="sheet-bg"></div>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="shName">
+    <button id="shClose" class="sheet-x" type="button" aria-label="닫기">✕</button>
+    <div class="sheet-top">
+      <div class="sheet-img">
+        <img id="shImg" alt="" hidden>
+        <span id="shNoImg">그림 준비 중</span>
+      </div>
+      <div class="sheet-info">
+        <h2 id="shName"></h2>
+        <p id="shGroup" class="sub"></p>
+        <p id="shStat" class="sub"></p>
+        <p id="shAlias" class="sub"></p>
+        <button id="shGroupBtn" class="ghost" type="button">이 그림체 다른 작가 →</button>
+      </div>
+    </div>
+
+    <div class="copyrow">
+      <code id="shPlain"></code>
+      <button id="shCopyPlain" class="primary" type="button">복사</button>
+    </div>
+    <div class="copyrow">
+      <code id="shWeighted"></code>
+      <button id="shCopyWeighted" class="primary" type="button">복사</button>
+    </div>
+    <div class="wrow">
+      <span>가중치</span>
+      <button type="button" data-dw="-0.1">−</button>
+      <b id="shW">1.0</b>
+      <button type="button" data-dw="0.1">+</button>
+      <button id="shCopyName" class="ghost" type="button">이름만 복사</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" class="toast" role="status"></div>
 <script src="js/app.js"></script>

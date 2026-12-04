@@ -101,7 +101,7 @@
       m.appendChild(t);
     }
     b.append(th, m);
-    b.addEventListener("click", () => copy("artist:" + e[0]));
+    b.addEventListener("click", () => openSheet(e));
     return b;
   }
 
@@ -249,6 +249,56 @@
     fillGroups(); $("group").value = String(gi); paintDesc(); compute();
     setView("artists");
   }
+
+  // ── 복사창 ───────────────────────────
+  const sheet = $("sheet");
+  let cur = null, weight = 1;
+  const fmtW = (w) => (Math.round(w * 10) / 10).toFixed(1);
+  function paintSheet() {
+    const e = cur, g = D.groups[e[1]];
+    $("shName").textContent = e[0];
+    $("shGroup").textContent = D.parents[g.p].n + " › " + g.n;
+    const st = [];
+    if (e[3]) st.push("조합 " + e[3] + "회");
+    if (e[2]) st.push("단독 예시 " + e[2] + "장");
+    $("shStat").textContent = st.join(" · ");
+    $("shAlias").textContent = e[5] && e[5].length ? "같은 작가: " + e[5].join(", ") : "";
+    const im = $("shImg");
+    if (e[6]) { im.src = "img/" + e[6]; im.alt = e[0]; im.hidden = false; $("shNoImg").hidden = true; }
+    else { im.hidden = true; im.removeAttribute("src"); $("shNoImg").hidden = false; }
+    $("shPlain").textContent = "artist:" + e[0];
+    $("shW").textContent = fmtW(weight);
+    $("shWeighted").textContent = fmtW(weight) + "::artist:" + e[0] + "::";
+  }
+  function openSheet(e) {
+    cur = e; weight = 1;
+    paintSheet();
+    sheet.hidden = false;
+    document.body.classList.add("noscroll");
+    if (!history.state || !history.state.sheet) history.pushState({ sheet: 1 }, "");
+  }
+  function closeSheet(fromPop) {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove("noscroll");
+    if (!fromPop && history.state && history.state.sheet) history.back();
+  }
+  window.addEventListener("popstate", () => closeSheet(true));
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeSheet(); });
+  $("shBg").addEventListener("click", () => closeSheet());
+  $("shClose").addEventListener("click", () => closeSheet());
+  $("shCopyPlain").addEventListener("click", () => copy($("shPlain").textContent));
+  $("shCopyWeighted").addEventListener("click", () => copy($("shWeighted").textContent));
+  $("shCopyName").addEventListener("click", () => copy(cur[0]));
+  sheet.querySelectorAll("[data-dw]").forEach((b) => b.addEventListener("click", () => {
+    weight = Math.max(-3, Math.min(3, weight + parseFloat(b.dataset.dw)));
+    paintSheet();
+  }));
+  $("shGroupBtn").addEventListener("click", () => {
+    const g = D.groups[cur[1]], gi = cur[1];
+    closeSheet();
+    openGroup(g.p, gi);
+  });
 
   $("vStyles").addEventListener("click", () => setView("styles"));
   $("vArtists").addEventListener("click", () => setView("artists"));
