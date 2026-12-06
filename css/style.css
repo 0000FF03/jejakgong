@@ -197,7 +197,12 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.55); }
 .act.strong { background: var(--chip); border-color: transparent; font-weight: 700; }
 .act.strong.on { background: var(--chip-on); color: var(--chip-on-text); }
 .act.danger, .mini.danger { color: var(--danger); }
-.reroll { margin-top: 12px; width: 100%; min-height: 44px; border-radius: 10px; border: 1px dashed var(--line); background: transparent; font-weight: 600; cursor: pointer; }
+/* 랜덤 다시 뽑기: 창 아래에 붙어 있어 스크롤 안 해도 늘 보임 */
+.reroll {
+  position: sticky; bottom: 0; z-index: 3; margin-top: 12px; width: 100%; min-height: 48px; border-radius: 12px;
+  border: 0; background: var(--chip-on); color: var(--chip-on-text); font-weight: 700; font-size: .95rem; cursor: pointer;
+  box-shadow: 0 -10px 16px 4px var(--panel);
+}
 
 /* 바구니 목록 */
 .blist { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -222,6 +227,10 @@ dialog.viewer {
 dialog.viewer::backdrop { background: rgba(0,0,0,.6); }
 dialog.viewer img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+/* 폰: 그림을 조금 줄여 아래 버튼이 덜 밀리게 */
+@media (max-width: 719px) {
+  .sheet-img { height: min(40dvh, 440px); }
+}
 @media (min-width: 720px) {
   dialog.sheet { margin: auto; }
   .sheet-box { border-radius: 18px; }

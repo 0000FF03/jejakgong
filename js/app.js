@@ -396,6 +396,7 @@
     cur = e; weight = 1;
     $("shReroll").hidden = !random;
     paintSheet();
+    sheet.querySelector(".sheet-box").scrollTop = 0; // 다시 뽑을 때 새 그림이 위에서부터 보이게
     if (!sheet.open) {
       opener = document.activeElement;
       sheet.showModal();
