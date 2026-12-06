@@ -23,6 +23,13 @@
   });
   paintTheme();
 
+  // ── 위쪽 막대 높이 → 묶음 제목이 막대 바로 아래에 붙게 ──
+  const bar = $("bar");
+  const setBarH = () => document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  setBarH();
+  if (window.ResizeObserver) new ResizeObserver(setBarH).observe(bar);
+  else addEventListener("resize", setBarH);
+
   // ── 알림 · 복사 ──
   const toast = $("toast");
   let toastTimer;
@@ -69,15 +76,16 @@
     const b = el("button", "trow");
     b.type = "button";
     const head = el("span", "thead");
+    const name = el("span", "tname");
     const code = el("code", "ttag", tag);
-    head.append(code, el("span", "kind " + k, KIND[k] || k));
+    name.append(code, el("span", "kind " + k, KIND[k] || k));
     if (neg * 2 > n) {
       const nb = el("span", "kind neg", "주로 빼는 용");
       nb.title = n + "장 중 " + neg + "장이 음수 가중치(예: -2::" + tag + "::)로 넣어 이 느낌을 없애는 데 썼어요";
-      head.append(nb);
+      name.append(nb);
     }
-    const meta = el("span", "tmeta", n.toLocaleString() + "장" + (neg ? " (뺌 " + neg + ")" : "") + " · ×" + w.toFixed(2).replace(/0$/, "").replace("-", "−"));
-    head.append(meta);
+    const meta = el("span", "tmeta", n.toLocaleString() + "장" + (neg ? " (뺌 " + neg + ")" : "") + " · ×" + w.toFixed(2).replace("-", "−"));
+    head.append(name, meta);
     b.append(head, el("span", "tdesc", d));
     b.addEventListener("click", () => copy(tag, code));
     return b;

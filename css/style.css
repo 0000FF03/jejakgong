@@ -250,16 +250,17 @@ dialog.viewer img { width: 100%; height: 100%; object-fit: contain; display: blo
 .tintro { margin-top: 12px; }
 .tlist { margin-top: 6px; }
 .tsec { margin-top: 18px; }
-.tsec-h { margin: 0 0 4px; font-size: 1.05rem; position: sticky; top: var(--bar-h); background: var(--bg); padding: 6px 0; z-index: 2; }
+.tsec-h { margin: 0 0 4px; font-size: 1.05rem; position: sticky; top: calc(var(--bar-h) - 1px); background: var(--bg); padding: 6px 0; z-index: 2; }
 .tsec-h span { color: var(--sub); font-weight: 400; font-size: .85rem; }
 .trow {
   display: block; width: 100%; text-align: left; margin-top: 6px; padding: 10px 12px; border-radius: var(--radius);
   border: 1px solid var(--line); background: var(--card); cursor: pointer;
 }
 .trow:active { transform: scale(.995); }
-.thead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.thead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.tname { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; min-width: 0; }
 .ttag { font-family: ui-monospace, Consolas, monospace; font-size: .95rem; font-weight: 600; word-break: break-word; }
-.tmeta { margin-left: auto; color: var(--sub); font-size: .78rem; white-space: nowrap; }
+.tmeta { color: var(--sub); font-size: .78rem; white-space: nowrap; line-height: 1.6; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .tdesc { display: block; margin-top: 4px; color: var(--sub); font-size: .84rem; line-height: 1.5; }
 .kind { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 700; line-height: 1.6; }
 .kind.dan { background: var(--chip-on); color: var(--chip-on-text); }
