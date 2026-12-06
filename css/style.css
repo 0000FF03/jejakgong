@@ -265,6 +265,7 @@ dialog.viewer img { width: 100%; height: 100%; object-fit: contain; display: blo
 .kind.dan { background: var(--chip-on); color: var(--chip-on-text); }
 .kind.nl { background: var(--chip); color: var(--sub); }
 .kind.typo { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+.kind.neg { background: transparent; color: var(--sub); border: 1px dashed currentColor; }
 
 /* 바구니 작가 나란히 보기 */
 dialog.compare {

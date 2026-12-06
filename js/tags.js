@@ -1,4 +1,4 @@
-// 제작공 — 퀄리티·렌더링 태그 사전 (data/tags.json: { total, groups:[{n, t:[[태그, 그림수, 평균가중치, 설명, 종류]]}] })
+// 제작공 — 퀄리티·렌더링 태그 사전 (data/tags.json: { total, groups:[{n, d, t:[[태그, 그림수, 평균가중치, 설명, 종류, 뺀그림수]]}] })
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -65,13 +65,18 @@
 
   // ── 그리기 ──
   function row(t) {
-    const [tag, n, w, d, k] = t;
+    const [tag, n, w, d, k, neg = 0] = t;
     const b = el("button", "trow");
     b.type = "button";
     const head = el("span", "thead");
     const code = el("code", "ttag", tag);
     head.append(code, el("span", "kind " + k, KIND[k] || k));
-    const meta = el("span", "tmeta", n.toLocaleString() + "장 · ×" + w.toFixed(2).replace(/0$/, ""));
+    if (neg * 2 > n) {
+      const nb = el("span", "kind neg", "주로 빼는 용");
+      nb.title = n + "장 중 " + neg + "장이 음수 가중치(예: -2::" + tag + "::)로 넣어 이 느낌을 없애는 데 썼어요";
+      head.append(nb);
+    }
+    const meta = el("span", "tmeta", n.toLocaleString() + "장" + (neg ? " (뺌 " + neg + ")" : "") + " · ×" + w.toFixed(2).replace(/0$/, "").replace("-", "−"));
     head.append(meta);
     b.append(head, el("span", "tdesc", d));
     b.addEventListener("click", () => copy(tag, code));
@@ -125,6 +130,6 @@
 
   fetch("data/tags.json", { cache: "no-cache" })
     .then((r) => r.json())
-    .then((d) => { D = d; chips(); paint(); })
+    .then((d) => { D = d; $("total").textContent = d.total.toLocaleString(); chips(); paint(); })
     .catch(() => { $("count").textContent = "태그 목록을 불러오지 못했어요"; });
 })();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제작공 — 퀄리티·렌더링 태그 사전</title>
-<meta name="description" content="NovelAI V5 프롬프트에서 실제로 쓰인 품질·디테일·선·명암·매체·색감 태그를 많이 쓰인 순으로 모으고 한 줄 설명을 단 사전">
+<title>제작공 — 퀄리티·렌더링·효과 태그 사전</title>
+<meta name="description" content="NovelAI V5 프롬프트에서 실제로 쓰인 품질·디테일·선·명암·3D·매체·렌즈 효과·조명·색감 태그를 많이 쓰인 순으로 모으고 한 줄 설명을 단 사전">
 <script>
   (function () {
     var t = localStorage.getItem("jjg.theme");
@@ -12,7 +12,7 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -39,16 +39,16 @@
   </div>
 </div>
 
-<p class="desc tintro">커뮤니티에 공유된 NovelAI V5 프롬프트 982장(실사·성인 제외)에서 2장 이상 쓰인 품질·렌더링 태그예요. 누르면 복사돼요. 숫자는 쓰인 그림 수, ×는 평균 가중치예요.</p>
+<p class="desc tintro">커뮤니티에 공유된 NovelAI V5 프롬프트 <span id="total">1,021</span>장(실사·성인 제외)에서 2장 이상 쓰인 퀄태 계열 태그예요. 3D·소프트웨어, 렌즈 효과, 조명까지 모았어요. 누르면 복사돼요. 숫자 = 쓰인 그림 수, (뺌) = 그중 음수 가중치로 없애는 데 쓴 수, × = 평균 가중치.</p>
 <p id="count" class="count"></p>
 <div id="list" class="tlist"></div>
 
 <footer class="foot">
-  <p><b>표시</b> · <span class="kind dan">태그</span> 모델이 학습한 태그 · <span class="kind nl">문장</span> 사람이 지어 쓴 영어 문구(모델은 일반 문장처럼 읽음) · <span class="kind typo">오타</span> 철자가 틀리거나 깨진 것</p>
+  <p><b>표시</b> · <span class="kind dan">태그</span> 모델이 학습한 태그 · <span class="kind nl">문장</span> 사람이 지어 쓴 영어 문구(모델은 일반 문장처럼 읽음) · <span class="kind typo">오타</span> 철자가 틀리거나 깨진 것 · <span class="kind neg">주로 빼는 용</span> 절반 넘게 음수 가중치로 넣어 그 느낌을 없애는 데 쓴 태그</p>
   <p>설명은 태그 뜻과 흔한 쓰임을 정리한 참고용이에요. 같은 태그도 작가 조합과 가중치에 따라 효과가 달라져요.</p>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="js/tags.js?v=1"></script>
+<script src="js/tags.js?v=2"></script>
 </body>
 </html>
