@@ -31,9 +31,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 /* 고정 바 */
 .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
 .bar-row { display: flex; align-items: center; gap: 8px; }
-.views { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; }
-.views button { border: 0; min-height: 36px; border-radius: 9px; background: transparent; color: var(--sub); font-weight: 600; cursor: pointer; }
-.views button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.views { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--chip); padding: 4px; border-radius: 12px; }
+.views button, .views a {
+  border: 0; min-height: 36px; border-radius: 9px; background: transparent; color: var(--sub); font-weight: 600; cursor: pointer;
+  display: grid; place-items: center; text-decoration: none; font-size: .95rem;
+}
+.views button[aria-pressed="true"], .views a[aria-current="page"] { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
   background: var(--panel); color: var(--text); cursor: pointer;
@@ -240,4 +243,54 @@ dialog.viewer img { width: 100%; height: 100%; object-fit: contain; display: blo
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet-box, .toast, .card-main { animation: none; transition: none; }
+}
+
+/* 태그 사전 (tags.html) */
+.tsearch { grid-template-columns: minmax(0, 1fr); }
+.tintro { margin-top: 12px; }
+.tlist { margin-top: 6px; }
+.tsec { margin-top: 18px; }
+.tsec-h { margin: 0 0 4px; font-size: 1.05rem; position: sticky; top: var(--bar-h); background: var(--bg); padding: 6px 0; z-index: 2; }
+.tsec-h span { color: var(--sub); font-weight: 400; font-size: .85rem; }
+.trow {
+  display: block; width: 100%; text-align: left; margin-top: 6px; padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--card); cursor: pointer;
+}
+.trow:active { transform: scale(.995); }
+.thead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ttag { font-family: ui-monospace, Consolas, monospace; font-size: .95rem; font-weight: 600; word-break: break-word; }
+.tmeta { margin-left: auto; color: var(--sub); font-size: .78rem; white-space: nowrap; }
+.tdesc { display: block; margin-top: 4px; color: var(--sub); font-size: .84rem; line-height: 1.5; }
+.kind { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 700; line-height: 1.6; }
+.kind.dan { background: var(--chip-on); color: var(--chip-on-text); }
+.kind.nl { background: var(--chip); color: var(--sub); }
+.kind.typo { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+
+/* 바구니 작가 나란히 보기 */
+dialog.compare {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+  border: 0; background: var(--bg); color: var(--text); overflow-y: auto;
+}
+dialog.compare::backdrop { background: rgba(0,0,0,.6); }
+.cmp-head { display: flex; align-items: center; gap: 8px; position: sticky; top: -12px; background: var(--bg); padding: 4px 0 6px; z-index: 2; }
+.cmp-head h2 { margin: 0; font-size: 1.1rem; flex: 1; }
+.cmp-head .sheet-x { position: static; }
+.cmp-note { margin: 0 0 10px; font-size: .78rem; color: var(--sub); line-height: 1.5; }
+.cmp-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1400px; margin: 0 auto; }
+.cmp-cell { margin: 0; min-width: 0; }
+.cmp-img {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 832 / 1216; padding: 0; border: 0; border-radius: 10px;
+  overflow: hidden; background: var(--chip); color: var(--sub); cursor: zoom-in;
+}
+.cmp-img:disabled { cursor: default; }
+.cmp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cmp-cell figcaption { padding: 6px 2px 0; }
+.cmp-name {
+  display: block; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font-weight: 700; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cmp-cell .sub { font-size: .74rem; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 720px) {
+  .cmp-grid { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+  dialog.compare { padding: 18px 24px 24px; }
 }

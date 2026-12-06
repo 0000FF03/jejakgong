@@ -535,6 +535,54 @@
     if (!basket.length) return;
     if (confirm("바구니를 비울까요?")) { basket = []; saveBasket(); }
   });
+  // ── 바구니 작가 나란히 보기 ──
+  const cdlg = $("compare");
+  function paintCompare() {
+    const g = $("cGrid");
+    g.textContent = "";
+    g.style.setProperty("--n", Math.min(basket.length, 4));
+    basket.forEach((b) => {
+      const e = byName.get(b.n);
+      const cell = el("figure", "cmp-cell");
+      const pic = el("button", "cmp-img");
+      pic.type = "button";
+      if (e && e[6]) {
+        const im = el("img"); im.alt = b.n; im.src = "img/" + e[6]; im.loading = "lazy";
+        pic.append(im);
+        pic.setAttribute("aria-label", b.n + " 그림 크게 보기");
+        pic.addEventListener("click", () => {
+          $("vImg").src = "img/" + e[6]; $("vImg").alt = b.n;
+          viewer.showModal();
+          history.pushState({ v: 1, basket: 1, compare: 1, viewer: 1 }, "", location.href);
+        });
+      } else {
+        pic.disabled = true; pic.append(el("span", "", "그림 없음"));
+      }
+      const cap = el("figcaption");
+      const nm = el("button", "cmp-name", b.n);
+      nm.type = "button"; nm.title = "artist:" + b.n + " 복사";
+      nm.addEventListener("click", () => copy("artist:" + b.n));
+      cap.append(nm, el("div", "sub", (e ? D.groups[e[1]].n : "") + " · " + fmtW(b.w)));
+      cell.append(pic, cap);
+      g.append(cell);
+    });
+    $("cTitle").textContent = `나란히 보기 · ${basket.length}명`;
+  }
+  function openCompare() {
+    if (basket.length < 2) { say("작가를 2명 이상 담으면 나란히 볼 수 있어요"); return; }
+    paintCompare();
+    cdlg.showModal();
+    history.pushState({ v: 1, basket: 1, compare: 1 }, "", location.href);
+  }
+  function closeCompare() {
+    if (!cdlg.open) return;
+    cdlg.close();
+    if (history.state && history.state.compare) history.back();
+  }
+  $("bCompare").addEventListener("click", openCompare);
+  $("cClose").addEventListener("click", closeCompare);
+  cdlg.addEventListener("cancel", (ev) => { ev.preventDefault(); closeCompare(); });
+
   function importBasketFromHash() {
     const h = location.hash;
     if (!h.startsWith("#b=")) return false;
@@ -554,6 +602,7 @@
     const st = ev.state || {};
     if (viewer.open && !st.viewer) viewer.close();
     if (sheet.open && !st.sheet) { sheet.close(); if (opener && opener.focus) opener.focus({ preventScroll: true }); }
+    if (cdlg.open && !st.compare) cdlg.close();
     if (bdlg.open && !st.basket) bdlg.close();
     if (!D) return;
     const before = state.view + key();

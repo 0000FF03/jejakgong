@@ -13,7 +13,7 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -26,6 +26,7 @@
     <nav class="views" aria-label="보기">
       <button id="vStyles" type="button" aria-pressed="true">그림체</button>
       <button id="vArtists" type="button" aria-pressed="false">작가</button>
+      <a href="tags.html">태그</a>
     </nav>
     <button id="dice" class="icon-btn" type="button" aria-label="작가 랜덤 뽑기" title="작가 랜덤 뽑기">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
@@ -158,6 +159,7 @@
       <code id="bLine" class="bline"></code>
     </div>
     <div class="acts">
+      <button id="bCompare" class="act strong" type="button">🖼 나란히 보기</button>
       <button id="bCopy" class="act strong" type="button">한 줄 복사</button>
       <button id="bCopyPlain" class="act" type="button">가중치 없이 복사</button>
       <button id="bShare" class="act" type="button">링크 복사</button>
@@ -166,7 +168,17 @@
   </div>
 </dialog>
 
+<!-- 바구니 작가 나란히 보기 -->
+<dialog id="compare" class="compare" aria-labelledby="cTitle">
+  <div class="cmp-head">
+    <h2 id="cTitle">나란히 보기</h2>
+    <button id="cClose" class="sheet-x" type="button" aria-label="닫기">✕</button>
+  </div>
+  <p class="sub cmp-note">예시는 같은 캐릭터 프롬프트(girl, solo, upper body)·같은 설정으로 작가 태그만 바꿔 뽑았어요(노출 때문에 다시 뽑은 일부 작가는 네거티브·시드가 달라요). 그림을 누르면 크게 보여요.</p>
+  <div id="cGrid" class="cmp-grid"></div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

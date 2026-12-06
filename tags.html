@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작공 — 퀄리티·렌더링 태그 사전</title>
+<meta name="description" content="NovelAI V5 프롬프트에서 실제로 쓰인 품질·디테일·선·명암·매체·색감 태그를 많이 쓰인 순으로 모으고 한 줄 설명을 단 사전">
+<script>
+  (function () {
+    var t = localStorage.getItem("jjg.theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+<header class="top">
+  <h1>제작공</h1>
+  <p>NAI V5 작가 그림체 도감</p>
+</header>
+
+<div id="bar" class="bar">
+  <div class="bar-row">
+    <nav class="views" aria-label="보기">
+      <a href="./#">그림체</a>
+      <a href="./#a">작가</a>
+      <a href="tags.html" aria-current="page">태그</a>
+    </nav>
+    <button id="theme" class="icon-btn" type="button" aria-label="테마 바꾸기"></button>
+  </div>
+  <div class="search-row tsearch">
+    <input id="q" type="search" placeholder="태그 검색 (영어·설명 모두)" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div id="groups" class="chips" aria-label="묶음"></div>
+  <div class="toggles">
+    <label><input id="onlyDan" type="checkbox"> 모델이 아는 태그만</label>
+    <label><input id="showTypo" type="checkbox"> 오타·깨진 태그도 보기</label>
+  </div>
+</div>
+
+<p class="desc tintro">커뮤니티에 공유된 NovelAI V5 프롬프트 982장(실사·성인 제외)에서 2장 이상 쓰인 품질·렌더링 태그예요. 누르면 복사돼요. 숫자는 쓰인 그림 수, ×는 평균 가중치예요.</p>
+<p id="count" class="count"></p>
+<div id="list" class="tlist"></div>
+
+<footer class="foot">
+  <p><b>표시</b> · <span class="kind dan">태그</span> 모델이 학습한 태그 · <span class="kind nl">문장</span> 사람이 지어 쓴 영어 문구(모델은 일반 문장처럼 읽음) · <span class="kind typo">오타</span> 철자가 틀리거나 깨진 것</p>
+  <p>설명은 태그 뜻과 흔한 쓰임을 정리한 참고용이에요. 같은 태그도 작가 조합과 가중치에 따라 효과가 달라져요.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/tags.js?v=1"></script>
+</body>
+</html>
